@@ -620,7 +620,7 @@ def vercel_project(
 
     source = config.get("git_source")
 
-    if values and (
+    if (values or state.get("dirty")) and (
         not source
         or not re.fullmatch(
             r"[a-fA-F0-9]{40}",
@@ -687,12 +687,32 @@ def vercel_project(
             ),
         }
 
-        api.call(
+        upserted = api.call(
             "POST",
             env_path,
             params={**params, "upsert": "true"},
             payload=body,
         )
+
+        version = next(
+            (
+                item
+                for item in upserted.get("created", [])
+                if item.get("key") == key
+                and item.get("target") == ["production"]
+            ),
+            None,
+        )
+
+        if (
+            not version
+            or not version.get("id")
+            or version.get("updatedAt") is None
+        ):
+            raise Blocked(
+                "Vercel did not return the production "
+                "environment variable version"
+            )
 
         after = api.call(
             "GET",
@@ -710,15 +730,19 @@ def vercel_project(
             None,
         )
 
-        if not entry or entry.get("updatedAt") is None:
+        if (
+            not entry
+            or entry.get("id") != version["id"]
+            or entry.get("updatedAt") != version["updatedAt"]
+        ):
             raise Blocked(
-                "Vercel did not confirm the production "
-                "environment variable metadata"
+                "Vercel environment variable changed before "
+                "readback was confirmed"
             )
 
         state["env_versions"][key] = {
-            "id": entry["id"],
-            "updatedAt": entry.get("updatedAt"),
+            "id": version["id"],
+            "updatedAt": version["updatedAt"],
             "digest": fingerprint(value),
         }
         journal.save()
