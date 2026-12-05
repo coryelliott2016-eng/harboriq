@@ -41,7 +41,12 @@ directly from the Stripe Dashboard, and vendor deactivate/archive. Phase 18
 adds an opt-in licensed-processor stablecoin/crypto invoice-payment rail:
 HMAC-verified provider webhooks, idempotent payment confirmation, and
 tenant-isolated payment records, with **no HarborIQ on-chain custody**.
-711 backend tests, 121 frontend tests, CI green.
+711 backend tests, 121 frontend tests, CI green (figures as recorded at Phase 18).
+
+**Phase numbering:** Phases 1–18 below are the completed original build
+program. The asset-tokenization work formerly labeled "Phase 19" is now
+**Track X1** (exploratory, draft-only). The approved forward roadmap,
+Phases 19–36, lives in [`docs/ROADMAP_PHASES_19-36.md`](ROADMAP_PHASES_19-36.md).
 
 This document sequences everything still missing for parity, in priority
 order for a mobile-marine-mechanic-first wedge strategy (see
@@ -538,21 +543,11 @@ estimates or manual entries.
       confirmed partial payment and duplicate replay idempotency, failed
       outcome isolation from the invoice, and cross-tenant read isolation.
 
-- [ ] **Review facility-intelligence design and repository status.** Review
-      the facility-operations proposals against the current repository code
-      and tests, classifying capabilities as implemented, tested,
-      production-ready, scaffolded, or planned/unverified based on repository
-      evidence. This is a design-document and current-repository review, not an
-      audit of a separate branch or a claim that planned capabilities exist.
-- [ ] **Establish protected-main governance.** Configure actual branch
-      protection or repository rules requiring review and passing status
-      checks before changes land on `master`. The post-push audit issue is
-      a compensating visibility control, not a gate; verify the protection
-      is active rather than treating audit issues as equivalent. Keep live
-      customer, payment, facility, and operational data behind this
-      release-control gate.
+## Track X1 — Asset Tokenization Layer (Exploratory; formerly labeled "Phase 19") — **COMPLETE (draft-only, pending legal review)**
 
-## Phase 19 — Asset Tokenization Layer (Exploratory) — **COMPLETE (draft-only, pending legal review)**
+> Renumbered 2026-10-21: this exploratory track is not part of the numbered
+> build program. Phase numbers 19–36 now belong to the approved roadmap in
+> [`docs/ROADMAP_PHASES_19-36.md`](ROADMAP_PHASES_19-36.md).
 - [x] **Draft-registration only; no financialized token behavior.** `POST
       /asset-tokens` lets an owner/admin record intent to possibly tokenize a
       vessel, slip, equipment, or receivable and creates exactly one
@@ -576,104 +571,6 @@ estimates or manual entries.
       response, owner/admin authorization boundary, draft registration and
       ledger write, vessel validation, tenant isolation, absent mutation
       routes, and the database `status = 'draft'` check rejection.
-
-## Phase 20 — Facility Tenant Isolation & RLS Verification
-- [ ] Extend tenant-isolation and forced-RLS coverage to facilities, docks,
-      slips, appointments, and assets/equipment. Verify same-tenant access
-      and cross-tenant read/write denial at API and database boundaries.
-- [ ] Define and test explicit sharing boundaries for future HarborIQ
-      Network data; no tenant's operational or customer-level records become
-      visible to another tenant by default.
-
-## Phase 21 — Reserved
-Intentionally unassigned; scope will be defined in a future roadmap update.
-
-## Phase 22 — Reserved
-Intentionally unassigned; scope will be defined in a future roadmap update.
-
-## Phase 23 — Reserved
-Intentionally unassigned; scope will be defined in a future roadmap update.
-
-## Phase 24 — Scheduling, Dispatch & Capacity Intelligence
-- [ ] Extend scheduling and dispatch from service jobs to facility
-      appointments, arrivals, queues, and dock/resource assignments.
-- [ ] Add predictive wait times and capacity optimization based on
-      operational data, clearly distinguishing estimates from observations
-      and exposing their freshness, confidence, and source.
-
-## Phase 25 — Reserved
-Intentionally unassigned; scope will be defined in a future roadmap update.
-
-## Phase 26 — Reserved
-Intentionally unassigned; scope will be defined in a future roadmap update.
-
-## Phase 27 — Marina, Vessel & Live Dock Operations
-- [ ] Connect vessel, slip, appointment, arrival, and departure workflows for
-      fixed-location marine facilities.
-- [ ] Add real-time dock occupancy only where supported by a verified live
-      source; display source and last-update time, and label manual or stale
-      occupancy accordingly.
-
-## Phase 28 — Facility Inventory, Assets & Maintenance
-- [ ] Extend existing inventory to facility assets and equipment, including
-      location, availability, utilization, and maintenance state.
-- [ ] Keep manually maintained, inferred, and sensor-reported status
-      distinguishable, with provenance and freshness visible to operators.
-
-## Phase 29 — Reserved
-Intentionally unassigned; scope will be defined in a future roadmap update.
-
-## Phase 30 — Driver & Operator Notifications
-- [ ] Add reliable, configurable notifications for relevant appointment,
-      arrival, queue, dock-assignment, and operational status changes.
-- [ ] Provide automated driver/operator updates with delivery status and
-      safeguards against duplicate or misleading stale updates.
-
-## Phase 31 — Facility Reporting & Performance
-- [ ] Report facility throughput, dwell time, utilization, and operational
-      bottlenecks from traceable source data.
-- [ ] Add carrier/operator performance scoring with clear metric definitions,
-      data coverage, and source/freshness context; avoid presenting
-      incomplete data as a definitive score.
-
-## Phase 32 — AI Operational Assistant & Recommendations
-- [ ] Provide explainable recommendations for queue management, capacity,
-      scheduling, staffing, and maintenance.
-- [ ] Show supporting data, provenance, freshness, and confidence for each
-      recommendation; keep recommendations distinct from completed actions
-      and require appropriate operator approval for consequential changes.
-
-## Phase 33 — Marine Data & Integration Foundation
-- [ ] Establish integration patterns for AIS, GPS, IoT, and other relevant
-      marine-data sources, based on verified facility needs and providers.
-- [ ] Preserve tenant boundaries and source, timestamp, freshness, and
-      confidence metadata through ingestion; degrade transparently when a
-      source is unavailable or stale.
-
-## Phase 34 — Reserved
-Intentionally unassigned; scope will be defined in a future roadmap update.
-
-## Phase 35 — Reserved
-Intentionally unassigned; scope will be defined in a future roadmap update.
-
-## Phase 36 — Commercial Launch: Verified Single-Facility Product
-- [ ] Launch the verified single-facility Marina/Facility OS without requiring
-      HarborIQ Network participation or cross-facility liquidity.
-- [ ] Gate launch on the facility-intelligence design/repository review,
-      tenant/RLS verification, protected-main controls, trustworthy
-      presentation of operational data, and applicable deployment and release
-      checks.
-
-## Phase 37 — HarborIQ Network / Marketplace
-- [ ] Add cross-facility discovery, referrals, and capacity exchange as a
-      distinct network product after the single-facility product is
-      commercially usable.
-- [ ] Build on explicit sharing boundaries and opt-in participation; do not
-      expose facility, customer, or operational data outside its authorized
-      scope.
-- [ ] Validate participating-facility supply, demand, and marketplace
-      liquidity independently; keep marketplace readiness out of the Phase
-      36 single-facility launch gate.
 
 ## Differentiators to preserve/lean into throughout (not incumbents' turf)
 - Fully explainable AI dispatch scoring (factor-by-factor breakdown) vs.
