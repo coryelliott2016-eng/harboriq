@@ -53,6 +53,17 @@ order for a mobile-marine-mechanic-first wedge strategy (see
 `concepts/harboriq-deferred-items` in the project wiki for the raw backlog
 this is organized from).
 
+The product trajectory expands from **Marine Service OS → Marina/Facility OS
+→ Operational Intelligence → Connected Marine Network**. Build and validate
+the single-facility operations product before making cross-facility network
+liquidity a dependency of commercial launch.
+
+**Trust requirement across every phase:** HarborIQ must never present
+simulated, stale, inferred, or manually entered information as “real-time.”
+Occupancy, ETAs, predictions, and AI recommendations must expose their source,
+freshness, confidence, and provenance, and distinguish observed data from
+estimates or manual entries.
+
 ## Phase 8 — Payments & Billing Parity — **COMPLETE**
 - [x] Stripe Connect (Standard accounts, direct-charge pattern) so each
       onboarded tenant is its own merchant of record; falls back to the
@@ -494,7 +505,7 @@ this is organized from).
       existing table made it a small addition. Closes the gap flagged under
       Phase 13: "no archived/inactive flag or filter yet."
 
-## Phase 18 — Crypto Payment Rail (MVP) — **COMPLETE**
+## Phase 18 — Crypto Payment Rail (MVP) — **CRYPTO COMPLETE; RELEASE READINESS OPEN**
 - [x] **Licensed-processor stablecoin checkout, not custody.** `POST
       /invoices/{id}/crypto-payment-intent` (`app/api/v1/routes/
       crypto_payments.py`) is `require_operations`-gated and creates a
