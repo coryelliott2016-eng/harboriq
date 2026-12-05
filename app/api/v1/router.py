@@ -13,6 +13,7 @@ from app.api.v1.routes import (
     field_app,
     geocode_admin,
     health,
+    intelligence,
     inventory,
     invoices,
     jobs,
@@ -55,6 +56,7 @@ api_router.include_router(billing.router)
 api_router.include_router(reports.router)
 api_router.include_router(public.router, tags=["public"])
 api_router.include_router(marketing_leads.router, tags=["public", "marketing-leads"])
+api_router.include_router(intelligence.router)
 api_router.include_router(portal.router)
 api_router.include_router(messages.router)
 api_router.include_router(stripe_webhooks.router, tags=["webhooks"])

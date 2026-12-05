@@ -2,6 +2,15 @@
 
 [![CI](https://github.com/coryelliott2016-eng/harboriq/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/coryelliott2016-eng/harboriq/actions/workflows/ci.yml)
 
+> **October 10 ecosystem increment:** the application includes a disabled-by-default,
+> public Service/Marina [Intelligence Lab](docs/DEMO_RUNBOOK.md#public-intelligence-lab-service--marina)
+> with a bounded NOAA adapter. It produces deterministic, source-attributed
+> information, **not generative AI, diagnostics, navigation, or emergency advice**.
+> Release/deployment statements below are historical evidence,
+> not a fresh production verification. See the October addendum in the
+> [release register](docs/RELEASE_REGISTER.md) for current verification limits
+> and the [product overview](docs/PRODUCT_OVERVIEW.md) for pilot/partnership gates.
+
 HarborIQ is a multi-tenant operating system for marine-service businesses:
 mobile technicians, service companies, boatyards, marinas and multi-location
 operators. One system covers the customer and vessel record, service requests
