@@ -15,7 +15,7 @@ launch; **Medium/Low** are accepted for a supervised pilot.
 | L6 | Stripe live mode never exercised | High (for payments) | Real settlement/refund untested | Live keys + one real charge/refund cycle | Cory |
 | L7 | Labor tiers / rate cards not built | Medium | Rates typed per labor line | Design tier model (ADR needed) | Eng |
 | L8 | AI-assisted diagnostics not built | Medium | Must not be marketed | Product + safety design | Cory/Eng |
-| L9 | Recall / service-bulletin intelligence not built | Medium | Must not be marketed | Data-source decision | Cory |
+| L9 | Marine Signals is a limited RSS pilot, not comprehensive recall/service-bulletin intelligence | Medium | Shops must configure each feed and verify terms; no feeds are preloaded, and non-RSS/recall coverage is incomplete | Verify source licenses and refresh reliability before expanding coverage; configure SMTP for delivery | Cory/Eng |
 | L10 | ~~Site says "AI-assisted dispatch"~~ **Resolved in the site repo 2026-10-18**: every surface now says explainable, rule-based scoring (Terms §6 included) | Medium → closed on deploy | None once the fixed build is live | Deploy `release/site-accuracy-and-routing` | Eng |
 | L11 | ~~Audit log misses invoice send/void/refund and role changes~~ **Resolved in v0.2.1** (PR #136): events recorded atomically; `GET /api/v1/audit-log` for owner/admin. Remaining: no frontend viewer; `auth.py`/`estimates.py` keep private `_audit` helpers | Low | Owners read the trail via API/`/docs` only | Add Settings → Audit log page; migrate legacy helpers to `app/services/audit.py` | Eng |
 | L12 | MFA optional for owner/admin | Medium | Account-takeover risk | Company MFA policy exists; consider default-on for owners | Eng |

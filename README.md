@@ -46,7 +46,7 @@ statement about the code, not about what is deployed.
 - **PostgreSQL 16** with **row-level security** for tenant isolation
   ([ADR 0001](docs/adr/0001-postgres-rls-tenant-isolation.md)); composite
   `(company_id, id)` foreign keys make cross-tenant references unrepresentable
-- **Alembic** migrations (SQL-file based, 25 revisions)
+- **Alembic** migrations (SQL-file based, 27 revisions)
 - **Redis** for login rate limiting and access-token revocation; **Celery** worker
   + beat for the transactional outbox, dunning and slip-storage billing
   ([ADR 0002](docs/adr/0002-transactional-outbox.md))
@@ -58,6 +58,32 @@ statement about the code, not about what is deployed.
 - **pytest** integration tests that run against a real Postgres as the
   RLS-constrained app role; GitHub Actions CI; protected `master`
   ([ADR 0006](docs/adr/0006-protected-master-ruleset.md))
+
+## Marine Signals pilot
+
+Operations teams can configure licensed primary-source RSS/Atom feeds and
+receive shop-filtered, source-linked briefs at `/marine-signals`. Sources are
+polled every six hours only after an owner/admin confirms review of the feed's
+terms. Feed content is not customer-delivered: it requires human review,
+shop-specific context, and a suggested action before publishing. Weekly digests
+and reviewed urgent alerts are opt-in and require SMTP. This is operational
+awareness, not regulatory/safety advice or comprehensive recall coverage.
+See `docs/PRODUCT_OVERVIEW.md` for source limits and pilot details.
+
+## What's fixed (vs. the original plan)
+
+| Problem | Fix |
+|---|---|
+| Money/quantities as strings | `Numeric(12,2)` / `Integer` + `CHECK` + generated `line_total` |
+| No DB-level tenant isolation | PostgreSQL RLS keyed on `app.current_company_id` + `FORCE ROW LEVEL SECURITY` |
+| No tenant context for async/webhooks | `TenantContext` + webhook resolves company from Stripe metadata |
+| Stripe webhook double-processing | `stripe_processed_events` + `ON CONFLICT DO NOTHING` idempotency |
+| Public tokens underspecified | 256-bit entropy, hash-only storage, expiry, scope, revocation, audit |
+| Inventory race condition | atomic conditional `UPDATE ... WHERE qty_on_hand >= :qty` |
+| Implicit status strings | explicit state machines; transitions validated under row lock |
+| Non-DB side effects in-tx | outbox table dispatched after commit |
+| Tenant identity from a trusted header | Argon2id passwords + signed JWT access tokens; tenant read from the verified token |
+| FK checks bypass RLS, so a tenant could reference a row it cannot see | composite `(company_id, id)` foreign keys make a cross-tenant reference unrepresentable |
 
 ## Two database roles
 
