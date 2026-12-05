@@ -9,7 +9,7 @@ const AiDemoPage = lazy(() => import("./marketing/MarketingPages").then((m) => (
 const MarketingContactPage = lazy(() => import("./marketing/MarketingPages").then((m) => ({ default: m.MarketingContactPage })));
 const DemoDisclosurePage = lazy(() => import("./marketing/MarketingPages").then((m) => ({ default: m.DemoDisclosurePage })));
 
-// Phase 22 (bundle-size P2): every route-level page is code-split via
+// Launch audit, bundle-size P2 finding: every route-level page is code-split via
 // React.lazy so the initial bundle only ships the app shell + router, not
 // every page in the product. Each page module still uses a NAMED export
 // (unchanged, so nothing else importing these pages has to change) --
