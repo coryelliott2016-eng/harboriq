@@ -73,6 +73,7 @@ jobs:
       DATABASE_URL: postgresql+psycopg://harboriq_app:harboriq_app_pass@localhost:5432/harboriq
       SERVICE_DATABASE_URL: postgresql+psycopg://harboriq_service:harboriq_service_pass@localhost:5432/harboriq
       REDIS_URL: redis://localhost:6379/0
+      AI_DEMO_TEST_REDIS_URL: redis://localhost:6379/1
       # Backup / restore rehearsal gate (tests/test_backup_restore_rehearsal.py):
       # a superuser URL pointed at the maintenance `postgres` database so
       # the rehearsal script can CREATE / DROP its own scratch database.
@@ -130,6 +131,7 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - run: npm run lint
       - run: npm run build
+      - run: npm run build:marketing
       - run: npm run test
       # Security Core Prompt v1.0, H-5 fix: blocking dependency-CVE gate.
       # Was previously `npm audit --audit-level=high || true`
