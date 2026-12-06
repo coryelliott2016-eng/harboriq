@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, matchPath, Outlet, useLocation } from "react-router-dom";
 import { PRIVACY_URL, TERMS_URL } from "../lib/marketingSite";
 import {
   publicRequest, setAnalyticsConsent, trackMarketingEvent,
@@ -96,7 +96,8 @@ export function MarketingLayout() {
             const enabled = event.target.checked;
             setConsent(enabled);
             setAnalyticsConsent(enabled);
-            if (enabled) trackMarketingEvent(window.location.pathname === "/ai-demo" ? "demo_launch" : "homepage_view");
+            if (enabled && matchPath(home, pathname)) trackMarketingEvent("homepage_view");
+            else if (enabled && matchPath("/ai-demo", pathname)) trackMarketingEvent("demo_launch");
           }} />
           Allow anonymous, aggregate usage measurement for this visit. No chats or contact details are sent.
         </label>
