@@ -40,7 +40,8 @@ jobs:
       - run: ruff check app tests scripts
 
   test:
-    runs-on: ubuntu-latest
+    # Noble ships PostgreSQL 16; ubuntu-latest no longer provides this client.
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16
@@ -84,9 +85,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Install psql + create roles
+      - name: Install PostgreSQL 16 client
         run: |
-          sudo apt-get update && sudo apt-get install -y postgresql-client
+          # Match postgres:16 above. Newer dumps can emit unsupported SET commands.
+          sudo apt-get update && sudo apt-get install -y postgresql-client-16
+          echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
+      - name: Verify PostgreSQL client selection and create roles
+        run: |
+          pg_dump --version | grep -E 'PostgreSQL\) 16\.'
+          psql --version | grep -E 'PostgreSQL\) 16\.'
           psql "$POSTGRES_URL" -v ON_ERROR_STOP=1 -f docker-entrypoint-initdb.d/00_roles.sql
         env:
           POSTGRES_URL: postgresql://postgres:postgres@localhost:5432/harboriq
