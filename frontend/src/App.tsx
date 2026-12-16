@@ -96,6 +96,9 @@ const SlipReservationsPage = lazy(() =>
     default: m.SlipReservationsPage,
   })),
 );
+const OpportunityEnginePage = lazy(() =>
+  import("./pages/OpportunityEnginePage").then((m) => ({ default: m.OpportunityEnginePage })),
+);
 const SlipsPage = lazy(() =>
   import("./pages/SlipsPage").then((m) => ({ default: m.SlipsPage })),
 );
@@ -336,6 +339,7 @@ export default function App() {
             <Route path="/dispatch" element={<DispatchBoardPage />} />
             <Route path="/invoices" element={<InvoicesPage />} />
             <Route path="/invoices/:id" element={<InvoiceDetailPage />} />
+            <Route path="/opportunities" element={<OpportunityEnginePage />} />
             <Route path="/reports/ar-aging" element={<ArAgingRoute />} />
             <Route path="/reports" element={<ReportsRoute />} />
             <Route path="/messages" element={<MessagesRoute />} />

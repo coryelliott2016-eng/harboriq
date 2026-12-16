@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useMatch } from "react-router-dom";
 import { useAuth, canManageOperations, canManageUsers } from "../context/auth";
 
 const navItems = [
@@ -16,14 +16,27 @@ const FIELD_APP_HREF = "/field";
 
 export function AppShell() {
   const { user, logout } = useAuth();
+  const pilot = useMatch("/opportunities");
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
-      <aside className="flex w-56 flex-shrink-0 flex-col border-r border-slate-200 bg-white">
+    <div className={`flex min-h-screen bg-slate-50 ${pilot ? "max-md:flex-col" : ""}`}>
+      <aside className={`flex w-56 flex-shrink-0 flex-col border-r border-slate-200 bg-white ${pilot ? "max-md:w-full max-md:border-r-0 max-md:border-b" : ""}`}>
         <div className="px-5 py-5">
           <span className="text-lg font-bold tracking-tight text-slate-900">HarborIQ</span>
         </div>
-        <nav className="flex flex-1 flex-col gap-1 px-3">
+        <nav className={`flex flex-1 flex-col gap-1 px-3 ${pilot ? "max-md:flex-row max-md:overflow-x-auto max-md:whitespace-nowrap max-md:pb-2" : ""}`}>
+          {canManageOperations(user?.role) && (
+            <NavLink
+              to="/opportunities"
+              className={({ isActive }) =>
+                `rounded-md px-3 py-2 text-sm font-medium ${isActive
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`
+              }
+            >
+              Opportunity Engine
+            </NavLink>
+          )}
           <NavLink
             to={FIELD_APP_HREF}
             className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -215,8 +228,8 @@ export function AppShell() {
         </nav>
       </aside>
 
-      <div className="flex flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3">
+      <div className={`flex flex-1 flex-col ${pilot ? "min-w-0" : ""}`}>
+        <header className={`flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3 ${pilot ? "max-md:flex-wrap max-md:gap-2 max-md:px-4" : ""}`}>
           <span className="text-sm text-slate-500">
             {user?.role ? `${user.role[0]!.toUpperCase()}${user.role.slice(1)} workspace` : ""}
           </span>
@@ -233,7 +246,7 @@ export function AppShell() {
             </button>
           </div>
         </header>
-        <main className="flex-1 px-6 py-6">
+        <main className={`flex-1 px-6 py-6 ${pilot ? "max-md:px-4" : ""}`}>
           <Outlet />
         </main>
       </div>

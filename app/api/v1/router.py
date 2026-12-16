@@ -18,6 +18,7 @@ from app.api.v1.routes import (
     jobs,
     marketing_leads,
     messages,
+    opportunities,
     portal,
     public,
     purchase_orders,
@@ -47,6 +48,7 @@ api_router.include_router(vendors.router)
 api_router.include_router(purchase_orders.router)
 api_router.include_router(slips.router)
 api_router.include_router(slip_reservations.router)
+api_router.include_router(opportunities.router)
 api_router.include_router(estimates.router)
 api_router.include_router(invoices.router)
 api_router.include_router(crypto_payments.router, tags=["crypto-payments"])

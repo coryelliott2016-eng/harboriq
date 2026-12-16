@@ -33,6 +33,7 @@ _TENANT_TABLES = [
     "crypto_processed_events", "crypto_payments",
     "token_ledger_entries", "asset_tokens",
     "marketing_leads",
+    "opportunity_bookings", "opportunity_offers",
     "invoices", "estimate_line_items", "estimates", "job_attachments",
     "job_time_entries", "dry_stack_launch_requests", "job_line_items",
     "slip_reservations", "slips", "jobs",
